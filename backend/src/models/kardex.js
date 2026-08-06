@@ -27,7 +27,12 @@ Kardex.init({
   tipoMovimiento: {
     type: DataTypes.STRING(50),
     allowNull: false,
-    field: 'tipo_movimiento'
+    field: 'tipo_movimiento',
+    validate: {
+      notEmpty: {
+        msg: 'El tipo de movimiento es obligatorio.'
+      }
+    }
   },
   referenciaId: {
     type: DataTypes.INTEGER,
@@ -37,7 +42,12 @@ Kardex.init({
   referenciaTipo: {
     type: DataTypes.STRING(50),
     allowNull: false,
-    field: 'referencia_tipo'
+    field: 'referencia_tipo',
+    validate: {
+      notEmpty: {
+        msg: 'El tipo de referencia es obligatorio.'
+      }
+    }
   },
   cantidad: {
     type: DataTypes.INTEGER,
@@ -75,7 +85,13 @@ Kardex.init({
   modelName: 'Kardex',
   tableName: 'kardex',
   underscored: true,
-  timestamps: true
+  timestamps: true,
+  indexes: [
+    { fields: ['producto_id'] },
+    { fields: ['ubicacion_id'] },
+    { fields: ['referencia_id'] },
+    { fields: ['fecha'] }
+  ]
 });
 
 module.exports = Kardex;

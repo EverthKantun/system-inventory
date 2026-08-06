@@ -3,9 +3,9 @@ require('dotenv').config();
 
 const dbHost = process.env.DB_HOST || 'localhost';
 const dbUser = process.env.DB_USER || 'root';
-const dbPass = process.env.DB_PASS || '';
+const dbPass = process.env.DB_PASSWORD || process.env.DB_PASS || '';
 const dbName = process.env.DB_NAME || 'inventory_system_db';
-const dbPort = process.env.DB_PORT || 3306;
+const dbPort = Number(process.env.DB_PORT) || 3306;
 
 const sequelize = new Sequelize(dbName, dbUser, dbPass, {
   host: dbHost,

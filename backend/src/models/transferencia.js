@@ -20,6 +20,15 @@ Transferencia.init({
     unique: {
       name: 'uk_transferencias_codigo',
       msg: 'El folio de la transferencia ya está registrado.'
+    },
+    validate: {
+      notEmpty: {
+        msg: 'El código de la transferencia es obligatorio.'
+      },
+      len: {
+        args: [2, 50],
+        msg: 'El código de la transferencia debe tener entre 2 y 50 caracteres.'
+      }
     }
   },
   usuarioId: {
@@ -42,7 +51,22 @@ Transferencia.init({
   modelName: 'Transferencia',
   tableName: 'transferencias',
   underscored: true,
-  timestamps: true
+  timestamps: true,
+  hooks: {
+    beforeSave: (transferencia) => {
+      if (transferencia.codigo) {
+        transferencia.codigo = transferencia.codigo.trim().toUpperCase();
+      }
+      if (transferencia.observaciones) {
+        transferencia.observaciones = transferencia.observaciones.trim();
+      }
+    }
+  },
+  indexes: [
+    { fields: ['codigo'] },
+    { fields: ['usuario_id'] },
+    { fields: ['fecha_transferencia'] }
+  ]
 });
 
 module.exports = Transferencia;

@@ -25,6 +25,15 @@ Producto.init({
     unique: {
       name: 'uk_productos_sku',
       msg: 'El SKU ingresado ya está registrado.'
+    },
+    validate: {
+      notEmpty: {
+        msg: 'El SKU es obligatorio.'
+      },
+      len: {
+        args: [2, 50],
+        msg: 'El SKU debe tener entre 2 y 50 caracteres.'
+      }
     }
   },
   codigoBarras: {
@@ -34,11 +43,26 @@ Producto.init({
     unique: {
       name: 'uk_productos_barras',
       msg: 'El código de barras ya está registrado.'
+    },
+    validate: {
+      len: {
+        args: [0, 100],
+        msg: 'El código de barras no puede superar 100 caracteres.'
+      }
     }
   },
   nombre: {
     type: DataTypes.STRING(150),
-    allowNull: false
+    allowNull: false,
+    validate: {
+      notEmpty: {
+        msg: 'El nombre del producto es obligatorio.'
+      },
+      len: {
+        args: [2, 150],
+        msg: 'El nombre del producto debe tener entre 2 y 150 caracteres.'
+      }
+    }
   },
   descripcion: {
     type: DataTypes.TEXT,
@@ -101,6 +125,7 @@ Producto.init({
   tableName: 'productos',
   underscored: true,
   timestamps: true,
+  paranoid: true,
   scopes: {
     activos: {
       where: { activo: true }
@@ -114,8 +139,17 @@ Producto.init({
       if (producto.codigoBarras) {
         producto.codigoBarras = producto.codigoBarras.trim();
       }
+      if (producto.nombre) {
+        producto.nombre = producto.nombre.trim();
+      }
     }
-  }
+  },
+  indexes: [
+    { fields: ['sku'] },
+    { fields: ['codigo_barras'] },
+    { fields: ['categoria_id'] },
+    { fields: ['activo'] }
+  ]
 });
 
 module.exports = Producto;

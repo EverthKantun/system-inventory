@@ -24,11 +24,29 @@ Usuario.init({
   },
   nombre: {
     type: DataTypes.STRING(100),
-    allowNull: false
+    allowNull: false,
+    validate: {
+      notEmpty: {
+        msg: 'El nombre es obligatorio.'
+      },
+      len: {
+        args: [2, 100],
+        msg: 'El nombre debe tener entre 2 y 100 caracteres.'
+      }
+    }
   },
   apellido: {
     type: DataTypes.STRING(100),
-    allowNull: false
+    allowNull: false,
+    validate: {
+      notEmpty: {
+        msg: 'El apellido es obligatorio.'
+      },
+      len: {
+        args: [2, 100],
+        msg: 'El apellido debe tener entre 2 y 100 caracteres.'
+      }
+    }
   },
   email: {
     type: DataTypes.STRING(150),
@@ -40,17 +58,32 @@ Usuario.init({
     validate: {
       isEmail: {
         msg: 'Debe ingresar un correo electrónico válido.'
+      },
+      len: {
+        args: [5, 150],
+        msg: 'El correo debe tener entre 5 y 150 caracteres.'
       }
     }
   },
   password: {
     type: DataTypes.STRING(255),
-    allowNull: false
+    allowNull: false,
+    validate: {
+      len: {
+        args: [6, 255],
+        msg: 'La contraseña debe tener al menos 6 caracteres.'
+      }
+    }
   },
   rolId: {
     type: DataTypes.INTEGER,
     allowNull: false,
-    field: 'rol_id'
+    field: 'rol_id',
+    validate: {
+      isInt: {
+        msg: 'El rol debe ser un número entero.'
+      }
+    }
   },
   activo: {
     type: DataTypes.BOOLEAN,
@@ -63,6 +96,7 @@ Usuario.init({
   tableName: 'usuarios',
   underscored: true,
   timestamps: true,
+  paranoid: false,
   defaultScope: {
     attributes: { exclude: ['password'] }
   },
@@ -76,8 +110,10 @@ Usuario.init({
   },
   hooks: {
     beforeCreate: async (user) => {
-      const salt = await bcrypt.genSalt(10);
-      user.password = await bcrypt.hash(user.password, salt);
+      if (user.password) {
+        const salt = await bcrypt.genSalt(10);
+        user.password = await bcrypt.hash(user.password, salt);
+      }
     },
     beforeUpdate: async (user) => {
       if (user.changed('password')) {
@@ -85,7 +121,18 @@ Usuario.init({
         user.password = await bcrypt.hash(user.password, salt);
       }
     }
-  }
+  },
+  indexes: [
+    {
+      fields: ['email']
+    },
+    {
+      fields: ['rol_id']
+    },
+    {
+      fields: ['activo']
+    }
+  ]
 });
 
 module.exports = Usuario;

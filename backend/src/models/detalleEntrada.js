@@ -56,7 +56,12 @@ DetalleEntrada.init({
   modelName: 'DetalleEntrada',
   tableName: 'detalle_entradas',
   underscored: true,
-  timestamps: true
+  timestamps: true,
+  indexes: [
+    { fields: ['entrada_id'] },
+    { fields: ['producto_id'] },
+    { fields: ['ubicacion_id'] }
+  ]
 });
 
 module.exports = DetalleEntrada;

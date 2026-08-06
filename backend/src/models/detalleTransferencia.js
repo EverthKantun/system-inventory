@@ -58,7 +58,13 @@ DetalleTransferencia.init({
   modelName: 'DetalleTransferencia',
   tableName: 'detalle_transferencias',
   underscored: true,
-  timestamps: true
+  timestamps: true,
+  indexes: [
+    { fields: ['transferencia_id'] },
+    { fields: ['producto_id'] },
+    { fields: ['ubicacion_origen_id'] },
+    { fields: ['ubicacion_destino_id'] }
+  ]
 });
 
 module.exports = DetalleTransferencia;

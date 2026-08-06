@@ -19,18 +19,40 @@ Role.init({
     unique: {
       name: 'uk_roles_nombre',
       msg: 'El nombre del rol ya está registrado.'
+    },
+    validate: {
+      notEmpty: {
+        msg: 'El nombre del rol es obligatorio.'
+      },
+      len: {
+        args: [2, 50],
+        msg: 'El nombre del rol debe tener entre 2 y 50 caracteres.'
+      }
     }
   },
   descripcion: {
     type: DataTypes.STRING(255),
-    allowNull: true
+    allowNull: true,
+    validate: {
+      len: {
+        args: [0, 255],
+        msg: 'La descripción no puede superar 255 caracteres.'
+      }
+    }
   }
 }, {
   sequelize,
   modelName: 'Role',
   tableName: 'roles',
   underscored: true,
-  timestamps: true
+  timestamps: true,
+  paranoid: false,
+  indexes: [
+    {
+      unique: true,
+      fields: ['nombre']
+    }
+  ]
 });
 
 module.exports = Role;

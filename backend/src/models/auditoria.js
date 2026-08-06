@@ -20,12 +20,22 @@ Auditoria.init({
   },
   accion: {
     type: DataTypes.STRING(100),
-    allowNull: false
+    allowNull: false,
+    validate: {
+      notEmpty: {
+        msg: 'La acción es obligatoria.'
+      }
+    }
   },
   tablaAfectada: {
     type: DataTypes.STRING(50),
     allowNull: false,
-    field: 'tabla_afectada'
+    field: 'tabla_afectada',
+    validate: {
+      notEmpty: {
+        msg: 'La tabla afectada es obligatoria.'
+      }
+    }
   },
   registroId: {
     type: DataTypes.INTEGER,
@@ -51,7 +61,25 @@ Auditoria.init({
   modelName: 'Auditoria',
   tableName: 'auditoria',
   underscored: true,
-  timestamps: true
+  timestamps: true,
+  hooks: {
+    beforeSave: (auditoria) => {
+      if (auditoria.accion) {
+        auditoria.accion = auditoria.accion.trim();
+      }
+      if (auditoria.tablaAfectada) {
+        auditoria.tablaAfectada = auditoria.tablaAfectada.trim();
+      }
+      if (auditoria.detalle) {
+        auditoria.detalle = auditoria.detalle.trim();
+      }
+    }
+  },
+  indexes: [
+    { fields: ['usuario_id'] },
+    { fields: ['tabla_afectada'] },
+    { fields: ['fecha'] }
+  ]
 });
 
 module.exports = Auditoria;

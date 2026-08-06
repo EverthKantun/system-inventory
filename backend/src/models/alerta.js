@@ -20,7 +20,16 @@ Alerta.init({
   },
   mensaje: {
     type: DataTypes.STRING(255),
-    allowNull: false
+    allowNull: false,
+    validate: {
+      notEmpty: {
+        msg: 'El mensaje de la alerta es obligatorio.'
+      },
+      len: {
+        args: [2, 255],
+        msg: 'El mensaje de la alerta debe tener entre 2 y 255 caracteres.'
+      }
+    }
   },
   leida: {
     type: DataTypes.BOOLEAN,
@@ -32,7 +41,18 @@ Alerta.init({
   modelName: 'Alerta',
   tableName: 'alertas',
   underscored: true,
-  timestamps: true
+  timestamps: true,
+  hooks: {
+    beforeSave: (alerta) => {
+      if (alerta.mensaje) {
+        alerta.mensaje = alerta.mensaje.trim();
+      }
+    }
+  },
+  indexes: [
+    { fields: ['producto_id'] },
+    { fields: ['leida'] }
+  ]
 });
 
 module.exports = Alerta;

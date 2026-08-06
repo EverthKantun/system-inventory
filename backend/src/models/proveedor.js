@@ -20,14 +20,29 @@ Proveedor.init({
     unique: {
       name: 'uk_proveedores_razon_social',
       msg: 'La razón social ingresada ya está registrada.'
+    },
+    validate: {
+      notEmpty: {
+        msg: 'La razón social es obligatoria.'
+      },
+      len: {
+        args: [2, 150],
+        msg: 'La razón social debe tener entre 2 y 150 caracteres.'
+      }
     }
   },
   rfc: {
-    type: DataTypes.STRING(13),
+    type: DataTypes.STRING(50),
     allowNull: true,
     unique: {
       name: 'uk_proveedores_rfc',
       msg: 'El RFC ingresado ya está registrado.'
+    },
+    validate: {
+      len: {
+        args: [0, 50],
+        msg: 'El RFC no puede superar 50 caracteres.'
+      }
     }
   },
   contacto: {
@@ -62,6 +77,7 @@ Proveedor.init({
   tableName: 'proveedores',
   underscored: true,
   timestamps: true,
+  paranoid: true,
   scopes: {
     activos: {
       where: { activo: true }
@@ -75,8 +91,16 @@ Proveedor.init({
       if (proveedor.razonSocial) {
         proveedor.razonSocial = proveedor.razonSocial.trim();
       }
+      if (proveedor.contacto) {
+        proveedor.contacto = proveedor.contacto.trim();
+      }
     }
-  }
+  },
+  indexes: [
+    { fields: ['razon_social'] },
+    { fields: ['rfc'] },
+    { fields: ['activo'] }
+  ]
 });
 
 module.exports = Proveedor;

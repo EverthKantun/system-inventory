@@ -21,6 +21,15 @@ Entrada.init({
     unique: {
       name: 'uk_entradas_codigo',
       msg: 'El folio de la entrada ya está registrado.'
+    },
+    validate: {
+      notEmpty: {
+        msg: 'El código de la entrada es obligatorio.'
+      },
+      len: {
+        args: [2, 50],
+        msg: 'El código de la entrada debe tener entre 2 y 50 caracteres.'
+      }
     }
   },
   proveedorId: {
@@ -42,12 +51,22 @@ Entrada.init({
   tipoComprobante: {
     type: DataTypes.STRING(50),
     allowNull: false,
-    field: 'tipo_comprobante'
+    field: 'tipo_comprobante',
+    validate: {
+      notEmpty: {
+        msg: 'El tipo de comprobante es obligatorio.'
+      }
+    }
   },
   numeroComprobante: {
     type: DataTypes.STRING(100),
     allowNull: false,
-    field: 'numero_comprobante'
+    field: 'numero_comprobante',
+    validate: {
+      notEmpty: {
+        msg: 'El número de comprobante es obligatorio.'
+      }
+    }
   },
   total: {
     type: DataTypes.DECIMAL(10, 2),
@@ -69,7 +88,29 @@ Entrada.init({
   modelName: 'Entrada',
   tableName: 'entradas',
   underscored: true,
-  timestamps: true
+  timestamps: true,
+  hooks: {
+    beforeSave: (entrada) => {
+      if (entrada.codigo) {
+        entrada.codigo = entrada.codigo.trim().toUpperCase();
+      }
+      if (entrada.tipoComprobante) {
+        entrada.tipoComprobante = entrada.tipoComprobante.trim();
+      }
+      if (entrada.numeroComprobante) {
+        entrada.numeroComprobante = entrada.numeroComprobante.trim();
+      }
+      if (entrada.observaciones) {
+        entrada.observaciones = entrada.observaciones.trim();
+      }
+    }
+  },
+  indexes: [
+    { fields: ['codigo'] },
+    { fields: ['proveedor_id'] },
+    { fields: ['usuario_id'] },
+    { fields: ['fecha_entrada'] }
+  ]
 });
 
 module.exports = Entrada;

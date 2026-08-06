@@ -42,7 +42,11 @@ Inventario.init({
   modelName: 'Inventario',
   tableName: 'inventarios',
   underscored: true,
-  timestamps: true
+  timestamps: true,
+  indexes: [
+    { fields: ['producto_id'] },
+    { fields: ['ubicacion_id'] }
+  ]
 });
 
 module.exports = Inventario;
