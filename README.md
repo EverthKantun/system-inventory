@@ -1,18 +1,66 @@
-# React + Vite
+# Inventory System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sistema web para la gestión de inventarios desarrollado como proyecto académico, orientado a la administración de productos, almacenes y movimientos de inventario mediante una arquitectura cliente-servidor.
 
-Currently, two official plugins are available:
+## Tecnologías
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Backend
+- Node.js
+- Express.js
+- Sequelize ORM
+- MySQL
+- JWT
+- Express Validator
 
-## React Compiler
+### Frontend
+- React
+- Vite
+- Bootstrap
+- Axios
+- React Router DOM
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Funcionalidades
 
-Note: This will impact Vite dev & build performances.
+- Autenticación con JWT.
+- Control de acceso basado en roles (RBAC).
+- Gestión de usuarios y roles.
+- Administración de productos, categorías, proveedores, almacenes y ubicaciones.
+- Registro de entradas, salidas y transferencias de inventario.
+- Control de existencias por ubicación.
+- Kardex para trazabilidad de movimientos.
+- Alertas por stock mínimo.
+- Auditoría de operaciones.
+- Dashboard con información del inventario.
 
-## Expanding the ESLint configuration
+## Estructura del proyecto
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+inventory-system/
+├── backend/
+└── frontend/
+```
+
+## Instalación
+
+### Backend
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+### Frontend
+
+```bash
+npm install
+npm run dev
+```
+
+## Variables de entorno
+
+Configurar el archivo `.env` del backend con los parámetros de conexión a MySQL y la clave secreta para JWT.
+
+## Autor
+
+Proyecto desarrollado por **Everth Kantun**.x

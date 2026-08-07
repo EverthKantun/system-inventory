@@ -9,6 +9,7 @@ const authRoutes = require('./routes/authRoutes');
 const usuarioRoutes = require('./routes/usuarioRoutes');
 const catalogRoutes = require('./routes/catalogRoutes');
 const movimientoRoutes = require('./routes/movimientoRoutes');
+const reporteRoutes = require('./routes/reporteRoutes');
 const notFoundMiddleware = require('./middlewares/notFoundMiddleware');
 const errorMiddleware = require('./middlewares/errorMiddleware');
 
@@ -25,6 +26,7 @@ app.use(authRoutes);
 app.use(usuarioRoutes);
 app.use(catalogRoutes);
 app.use(movimientoRoutes);
+app.use(reporteRoutes);
 
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);
